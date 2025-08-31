@@ -4,7 +4,7 @@ A collection of modern, responsive portfolio templates built with Next.js and Ta
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-🌐 **[View All Templates](https://www.devportfoliotemplates.com)**
+🌐 **[View All Templates](https://www.devportfoliotemplates.com/portfolio-templates)**
 
 ## Features
 
