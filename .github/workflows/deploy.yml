@@ -26,17 +26,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: minimalist-portfolio-template/package-lock.json
 
       - name: Install dependencies
+        working-directory: minimalist-portfolio-template
         run: npm ci
 
       - name: Build website
+        working-directory: minimalist-portfolio-template
         run: npm run build
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: minimalist-portfolio-template/out
 
   deploy:
     runs-on: ubuntu-latest
