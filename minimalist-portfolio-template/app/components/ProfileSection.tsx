@@ -131,33 +131,38 @@ const ProfileSection = () => {
 					</div>
 				</div>
 			</div>
-			<form onSubmit={handleSubmit} className="mt-8 flex gap-2 max-w-sm mx-auto">
+			<div style = {{ display : "flex"}}>
+				<form onSubmit={handleSubmit} className="mt-8 flex gap-2 max-w-sm mx-auto">
 				<textarea
-					placeholder="Your message"
+					placeholder=""
 					value={message}
 					onChange={(e) => setMessage(e.target.value)}
-					className="w-full mt-3 rounded-lg border px-4 py-3 dark:bg-gray-800"
+					className="w-full  rounded-lg border  dark:bg-gray-800"
+					style={{ width : "100%" , resize : "none" , lineHeight : "1"} }
 					rows={4}
 				/>
 
 				<input
 					type="email"
-					placeholder="Enter your email address"
+					placeholder="email"
 					value={email}
 					onChange={(e) => setEmail(e.target.value)}
-					className="flex-2 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
+					className=" rounded-lg border dark:bg-gray-800"
+					style={{ width : "100%" } }
 					required
 				/>
 
 
-
 				<button
 					type="submit"
-					className="rounded-lg bg-blue-600 px-5 py-3 text-white"
+					className="rounded-lg bg-blue-600 text-white"
+					style={{ width : "100%" } }
 				>
 					Submit to Me
 				</button>
 			</form>
+			</div>
+			
 
 			{status && (
 				<p className="mt-3 text-center text-sm">{status}</p>
