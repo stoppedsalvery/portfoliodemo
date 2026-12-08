@@ -10,11 +10,11 @@ const ProfileSection = () => {
 				</div>
 
 				<div className="space-y-3">
-					<h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">John Doe</h1>
-					<h2 className="text-lg md:text-xl text-gray-600 dark:text-gray-400">Senior Software Engineer</h2>
+					<h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Nikson Will</h1>
+					<h2 className="text-lg md:text-xl text-gray-600 dark:text-gray-400">Machine Learning Engineer</h2>
 					<div className="h-px w-16 bg-gray-200 dark:bg-gray-700 mx-auto my-4" />
 					<p className="text-sm md:text-base text-gray-600 dark:text-gray-400 max-w-xs mx-auto leading-relaxed">
-						15+ years building scalable systems and leading engineering teams
+						8+ years building machine learning models and leading engineering teams
 					</p>
 				</div>
 
@@ -24,8 +24,8 @@ const ProfileSection = () => {
 						<svg className="w-4 h-4 text-gray-600 dark:text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
 							<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
 						</svg>
-						<a href="mailto:john.doe@example.com" className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
-							john.doe@example.com
+						<a href="stoppedslavery@gmail.com" className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+							stoppedslavery@gmail.com
 						</a>
 					</div>
 
@@ -64,6 +64,20 @@ const ProfileSection = () => {
 			</div>
 		</div>
 	);
+	<div className="mt-8 flex gap-2 max-w-sm mx-auto">
+  <input
+    type="email"
+    placeholder="Enter your email address"
+    className="flex-1 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
+    required
+  />
+  <button
+    type="submit"
+    className="rounded-lg bg-blue-600 px-5 py-3 text-white"
+  >
+    Submit
+  </button>
+</div>
 };
 
 export default ProfileSection;

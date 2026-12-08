@@ -1,19 +1,19 @@
 const ExperienceSection = () => {
 	const experiences = [
 		{
-			role: 'Senior Software Engineer',
+			role: 'Senior ML Engineer',
 			company: 'Tech Corp',
 			period: '2020 - Present',
 			highlights: 'Led development of microservices architecture, 40% improvement in system performance',
 		},
 		{
-			role: 'Software Engineer',
+			role: 'ML Engineer',
 			company: 'Innovation Labs',
 			period: '2017 - 2020',
 			highlights: 'Architected cloud-native applications, mentored junior developers',
 		},
 		{
-			role: 'Full Stack Developer',
+			role: 'ML Engineer',
 			company: 'StartUp Inc',
 			period: '2015 - 2017',
 			highlights: 'Built scalable web applications using React and Node.js',
