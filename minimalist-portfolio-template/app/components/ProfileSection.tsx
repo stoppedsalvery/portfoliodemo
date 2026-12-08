@@ -1,6 +1,75 @@
+"use client";
 import Image from 'next/image';
+import { useState, type FormEvent } from "react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../lib/firebase";
 
 const ProfileSection = () => {
+
+	const [email, setEmail] = useState("");
+	const [status, setStatus] = useState("");
+	const [message, setMessage] = useState("");
+
+	// const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+	// 	event.preventDefault();
+
+	// 	try {
+	// 		await addDoc(collection(db, "visitorEmails"), {
+	// 			email: email.trim(),
+	// 			message: message.trim(),
+	// 			createdAt: serverTimestamp(),
+	// 		});
+
+	// 		setStatus("Email submitted successfully!");
+	// 		setEmail("");
+	// 		setMessage("");
+	// 	} catch (error) {
+	// 		console.error(error);
+	// 		setStatus("Submission failed. Please try again.");
+	// 	}
+	// };
+
+
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+
+		try {
+			const visitorEmail = email.trim();
+			const visitorMessage = message.trim();
+
+			// 1. Save the submission in Firebase
+			await addDoc(collection(db, "visitorEmails"), {
+				email: visitorEmail,
+				message: visitorMessage,
+				createdAt: serverTimestamp(),
+			});
+
+			// 2. Send the notification through Apps Script to Resend
+			await fetch(
+				"https://script.google.com/macros/s/AKfycbztHnk2pxBVdk4dkvun7-KKbCTec3SmtJEmWqZV6fTnwZgCKnCGg78ng7KdpHZNTeh_7Q/exec",
+				{
+					method: "POST",
+					mode: "no-cors",
+					headers: {
+						"Content-Type": "text/plain;charset=utf-8",
+					},
+					body: JSON.stringify({
+						email: visitorEmail,
+						message: visitorMessage,
+					}),
+				}
+			);
+
+			setStatus("Message submitted successfully!");
+			setEmail("");
+			setMessage("");
+
+		} catch (error) {
+			console.error(error);
+			setStatus("Submission failed. Please try again.");
+		}
+	};
+
 	return (
 		<div className="w-full py-8 md:py-0 bg-white dark:bg-gray-900 px-6 pt-16 sm:pt-0">
 			<div className="space-y-8 text-center">
@@ -62,20 +131,37 @@ const ProfileSection = () => {
 					</div>
 				</div>
 			</div>
-			<div className="mt-8 flex gap-2 max-w-sm mx-auto">
+			<form onSubmit={handleSubmit} className="mt-8 flex gap-2 max-w-sm mx-auto">
+				<textarea
+					placeholder="Your message"
+					value={message}
+					onChange={(e) => setMessage(e.target.value)}
+					className="w-full mt-3 rounded-lg border px-4 py-3 dark:bg-gray-800"
+					rows={4}
+				/>
+
 				<input
 					type="email"
 					placeholder="Enter your email address"
-					className="flex-1 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
+					value={email}
+					onChange={(e) => setEmail(e.target.value)}
+					className="flex-2 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
 					required
 				/>
+
+
+
 				<button
 					type="submit"
 					className="rounded-lg bg-blue-600 px-5 py-3 text-white"
 				>
-					Submit
+					Submit to Me
 				</button>
-			</div>
+			</form>
+
+			{status && (
+				<p className="mt-3 text-center text-sm">{status}</p>
+			)}
 		</div>
 
 	);

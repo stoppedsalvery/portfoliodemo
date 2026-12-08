@@ -59,6 +59,7 @@ const SkillsSection = () => {
 				</div>
 			</div>
 		</div>
+		
 	);
 };
 
