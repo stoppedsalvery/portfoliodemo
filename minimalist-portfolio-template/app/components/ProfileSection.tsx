@@ -62,22 +62,24 @@ const ProfileSection = () => {
 					</div>
 				</div>
 			</div>
+			<div className="mt-8 flex gap-2 max-w-sm mx-auto">
+				<input
+					type="email"
+					placeholder="Enter your email address"
+					className="flex-1 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
+					required
+				/>
+				<button
+					type="submit"
+					className="rounded-lg bg-blue-600 px-5 py-3 text-white"
+				>
+					Submit
+				</button>
+			</div>
 		</div>
+
 	);
-	<div className="mt-8 flex gap-2 max-w-sm mx-auto">
-  <input
-    type="email"
-    placeholder="Enter your email address"
-    className="flex-1 min-w-0 rounded-lg border px-4 py-3 dark:bg-gray-800"
-    required
-  />
-  <button
-    type="submit"
-    className="rounded-lg bg-blue-600 px-5 py-3 text-white"
-  >
-    Submit
-  </button>
-</div>
+
 };
 
 export default ProfileSection;
