@@ -36,16 +36,16 @@ export const metadata: Metadata = {
 	authors: [{ name: '[Your Name]' }],
 	creator: '[Your Name]',
 	openGraph: {
-		title: '[Your Name] - Developer Portfolio',
+		title: 'Nikson Wwill - Developer Portfolio',
 		description: 'Passionate developer creating simple and effective solutions. Explore my projects and development approach.',
 		url: 'https://your-domain.com',
-		siteName: '[Your Name] - Portfolio',
+		siteName: 'Nikson Will - Portfolio',
 		images: [
 			{
 				url: '/og-image.jpg',
 				width: 1200,
 				height: 630,
-				alt: '[Your Name] - Developer Portfolio',
+				alt: 'Nikson Will - Developer Portfolio',
 			},
 		],
 		locale: 'en_US',
