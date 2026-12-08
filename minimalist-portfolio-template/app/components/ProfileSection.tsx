@@ -131,38 +131,48 @@ const ProfileSection = () => {
 					</div>
 				</div>
 			</div>
-			<div style = {{ display : "flex"}}>
-				<form onSubmit={handleSubmit} className="mt-8 flex gap-2 max-w-sm mx-auto">
-				<textarea
-					placeholder=""
-					value={message}
-					onChange={(e) => setMessage(e.target.value)}
-					className="w-full  rounded-lg border  dark:bg-gray-800"
-					style={{ width : "100%" , resize : "none" , lineHeight : "1"} }
-					rows={4}
-				/>
+			<div className="w-full max-w-md mx-auto mt-10 px-1">
+				<form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
-				<input
-					type="email"
-					placeholder="email"
-					value={email}
-					onChange={(e) => setEmail(e.target.value)}
-					className=" rounded-lg border dark:bg-gray-800"
-					style={{ width : "100%" } }
-					required
-				/>
+					<div className="flex flex-col gap-2">
+						<label className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+							Your email
+						</label>
+						<input
+							type="email"
+							placeholder="you@example.com"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
+							autoComplete="email"
+							required
+							className="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+						/>
+					</div>
 
+					<div className="flex flex-col gap-2">
+						<label className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+							Your message
+						</label>
+						<textarea
+							placeholder="Write your message here..."
+							value={message}
+							onChange={(e) => setMessage(e.target.value)}
+							required
+							rows={5}
+							className="w-full resize-y rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder-gray-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+						/>
+					</div>
 
-				<button
-					type="submit"
-					className="rounded-lg bg-blue-600 text-white"
-					style={{ width : "100%" } }
-				>
-					Submit to Me
-				</button>
-			</form>
+					<button
+						type="submit"
+						className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-blue-700 hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+					>
+						Send Message
+					</button>
+
+				</form>
 			</div>
-			
+
 
 			{status && (
 				<p className="mt-3 text-center text-sm">{status}</p>
