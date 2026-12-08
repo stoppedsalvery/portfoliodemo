@@ -1,6 +1,6 @@
 "use client";
 import Image from 'next/image';
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../lib/firebase";
 
@@ -9,6 +9,16 @@ const ProfileSection = () => {
 	const [email, setEmail] = useState("");
 	const [status, setStatus] = useState("");
 	const [message, setMessage] = useState("");
+
+	useEffect(() => {
+		if (!status) return;
+
+		const timer = setTimeout(() => {
+			setStatus("closing");
+		}, 4500);
+
+		return () => clearTimeout(timer);
+	}, [status]);
 
 	// const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 	// 	event.preventDefault();
@@ -173,10 +183,36 @@ const ProfileSection = () => {
 				</form>
 			</div>
 
-
 			{status && (
-				<p className="mt-3 text-center text-sm">{status}</p>
+				<div
+					role="alert"
+					className={`fixed right-5 top-5 z-[9999] flex items-center gap-3 rounded-xl border border-green-200 bg-white px-5 py-4 text-sm font-semibold text-green-700 shadow-xl dark:border-green-800 dark:bg-gray-800 dark:text-green-300 ${status === "closing"
+							? "animate-[slideOut_0.5s_ease-in_forwards]"
+							: "animate-[slideIn_0.4s_ease-out]"
+						}`}
+					onAnimationEnd={() => {
+						if (status === "closing") setStatus("");
+					}}
+				>
+					<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
+						✓
+					</span>
+
+					<span className="flex-1">
+						{status === "closing" ? "Message submitted successfully!" : status}
+					</span>
+
+					<button
+						type="button"
+						onClick={() => setStatus("closing")}
+						aria-label="Close notification"
+						className="ml-2 rounded-md px-2 py-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-white"
+					>
+						×
+					</button>
+				</div>
 			)}
+
 		</div>
 
 	);
